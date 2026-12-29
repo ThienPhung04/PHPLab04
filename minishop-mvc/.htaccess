@@ -1,0 +1,4 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(?:app|config|database|tests|sample-images|\.git)(?:/|$) - [R=404,L]
+RewriteRule ^(?!public(?:/|$))(.*)$ public/$1 [L]

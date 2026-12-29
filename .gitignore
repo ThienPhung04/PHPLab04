@@ -1,0 +1,11 @@
+**/config/config.php
+**/public/uploads/events/*
+**/public/uploads/products/*
+!**/public/uploads/**/.gitkeep
+!**/public/uploads/events/*.jpg
+!**/public/uploads/products/*.jpg
+*.log
+__pycache__/
+.playwright-cli/
+tmp/
+submission/*.zip
