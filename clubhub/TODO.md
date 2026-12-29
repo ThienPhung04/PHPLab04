@@ -1,4 +1,6 @@
-# Danh sách TODO — ClubHub (PHPLab04 – Requirement)
+# ĐÃ HOÀN THÀNH — ClubHub (PHPLab04 – Requirement)
+
+Toàn bộ các nhóm bên dưới đã được cài đặt. Đây là checklist gốc để đối chiếu; kết quả xem `../docs/IMPLEMENTATION.md` và `../docs/TEST-RESULTS.md`.
 
 Làm theo thứ tự. Sau mỗi TODO, chạy lại ứng dụng và kiểm tra cột "Cách kiểm tra".
 Mã quy tắc (E03, G01…) tham chiếu bảng **Business rules** trong file Requirement.

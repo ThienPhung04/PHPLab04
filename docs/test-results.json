@@ -1,0 +1,638 @@
+[
+  {
+    "test": "T01 upcoming six cards",
+    "expected": 6,
+    "actual": 6,
+    "result": "PASS"
+  },
+  {
+    "test": "T01 past event absent",
+    "expected": false,
+    "actual": false,
+    "result": "PASS"
+  },
+  {
+    "test": "T02 sport all filter",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "test": "T03 unknown category safe",
+    "expected": 6,
+    "actual": 6,
+    "result": "PASS"
+  },
+  {
+    "test": "array query safe",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "test": "literal injection finds zero",
+    "expected": 0,
+    "actual": 0,
+    "result": "PASS"
+  },
+  {
+    "test": "search location",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "paging retains params",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "T04 bad event abc",
+    "expected": 404,
+    "actual": 404,
+    "result": "PASS"
+  },
+  {
+    "test": "T04 bad event 999999",
+    "expected": 404,
+    "actual": 404,
+    "result": "PASS"
+  },
+  {
+    "test": "T04 bad event -1",
+    "expected": 404,
+    "actual": 404,
+    "result": "PASS"
+  },
+  {
+    "test": "T04 bad event 1%20OR%201=1",
+    "expected": 404,
+    "actual": 404,
+    "result": "PASS"
+  },
+  {
+    "test": "T05 GET delete",
+    "expected": 405,
+    "actual": 405,
+    "result": "PASS"
+  },
+  {
+    "test": "T05 Allow",
+    "expected": "POST",
+    "actual": "POST",
+    "result": "PASS"
+  },
+  {
+    "test": "guest create login redirect",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "T16 XAMPP private config/config.php",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "T16 XAMPP private database/schema.sql",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "T16 XAMPP private app/models/Event.php",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "T16 XAMPP private .git/config",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub register",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub ignores posted role",
+    "expected": "user",
+    "actual": "user",
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub hash stored",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub login",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub session rotated",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub register",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub ignores posted role",
+    "expected": "user",
+    "actual": "user",
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub hash stored",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub login",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub session rotated",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "T06 student create 403",
+    "expected": 403,
+    "actual": 403,
+    "result": "PASS"
+  },
+  {
+    "test": "T06 student attendees 403",
+    "expected": 403,
+    "actual": 403,
+    "result": "PASS"
+  },
+  {
+    "test": "missing CSRF 403",
+    "expected": 403,
+    "actual": 403,
+    "result": "PASS"
+  },
+  {
+    "test": "GET logout 405",
+    "expected": 405,
+    "actual": 405,
+    "result": "PASS"
+  },
+  {
+    "test": "GET cancel 405",
+    "expected": 405,
+    "actual": 405,
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub login",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "clubhub session rotated",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "T07 invalid form 422",
+    "expected": 422,
+    "actual": 422,
+    "result": "PASS"
+  },
+  {
+    "test": "T07 seven errors",
+    "expected": 7,
+    "actual": 7,
+    "result": "PASS"
+  },
+  {
+    "test": "T08 fake image rejected",
+    "expected": 422,
+    "actual": 422,
+    "result": "PASS"
+  },
+  {
+    "test": "oversize image rejected",
+    "expected": 422,
+    "actual": 422,
+    "result": "PASS"
+  },
+  {
+    "test": "create 303",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "random upload filename",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "T09 early registration",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "T09 price_paid 80000",
+    "expected": 80000,
+    "actual": 80000,
+    "result": "PASS"
+  },
+  {
+    "test": "owner from session",
+    "expected": 12,
+    "actual": 12,
+    "result": "PASS"
+  },
+  {
+    "test": "T11 duplicate no row",
+    "expected": 1,
+    "actual": 1,
+    "result": "PASS"
+  },
+  {
+    "test": "T13 other user cancel 403",
+    "expected": 403,
+    "actual": 403,
+    "result": "PASS"
+  },
+  {
+    "test": "T10 early unavailable no insert",
+    "expected": 0,
+    "actual": 0,
+    "result": "PASS"
+  },
+  {
+    "test": "T10 unavailable message",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "T12 full/past 5",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "test": "T12 full/past 7",
+    "expected": 1,
+    "actual": 1,
+    "result": "PASS"
+  },
+  {
+    "test": "T14 capacity below registered",
+    "expected": 422,
+    "actual": 422,
+    "result": "PASS"
+  },
+  {
+    "test": "T15 delete existing registrations 303",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "T15 event remains",
+    "expected": 1,
+    "actual": 1,
+    "result": "PASS"
+  },
+  {
+    "test": "past edit blocked",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "update price",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "G02 snapshot unchanged",
+    "expected": 80000,
+    "actual": 80000,
+    "result": "PASS"
+  },
+  {
+    "test": "attendees revenue",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "my events own row",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "my events other hidden",
+    "expected": false,
+    "actual": false,
+    "result": "PASS"
+  },
+  {
+    "test": "owner cancellation",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "cancel removed",
+    "expected": 0,
+    "actual": 0,
+    "result": "PASS"
+  },
+  {
+    "test": "event remains after forged ticket",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "unknown ticket no insertion",
+    "expected": 0,
+    "actual": 0,
+    "result": "PASS"
+  },
+  {
+    "test": "past cancellation blocked redirect",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "past cancellation retains row",
+    "expected": 1,
+    "actual": 1,
+    "result": "PASS"
+  },
+  {
+    "test": "edit replacement image",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "new image different",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "old image deleted",
+    "expected": false,
+    "actual": false,
+    "result": "PASS"
+  },
+  {
+    "test": "new image present",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "delete unregistered event",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "deleted DB row",
+    "expected": 0,
+    "actual": 0,
+    "result": "PASS"
+  },
+  {
+    "test": "deleted photo cleaned",
+    "expected": false,
+    "actual": false,
+    "result": "PASS"
+  },
+  {
+    "test": "unknown registration 404",
+    "expected": 404,
+    "actual": 404,
+    "result": "PASS"
+  },
+  {
+    "test": "concurrent last seat one success",
+    "expected": 1,
+    "actual": 1,
+    "result": "PASS"
+  },
+  {
+    "test": "concurrent one row",
+    "expected": 1,
+    "actual": 1,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop hello",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop hello/An",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop abc",
+    "expected": 404,
+    "actual": 404,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop products/999999",
+    "expected": 404,
+    "actual": 404,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop config/config.php",
+    "expected": 404,
+    "actual": 404,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop POST hello 405",
+    "expected": 405,
+    "actual": 405,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop search mouse",
+    "expected": 1,
+    "actual": 1,
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc register",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc ignores posted role",
+    "expected": "user",
+    "actual": "user",
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc hash stored",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc login",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc session rotated",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop user create403",
+    "expected": 403,
+    "actual": 403,
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc login",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc session rotated",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop fake image reject",
+    "expected": 422,
+    "actual": 422,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop create",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop distinct payment fees",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop bad checkout422",
+    "expected": 422,
+    "actual": 422,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop order303",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop stock decremented",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc register",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc ignores posted role",
+    "expected": "user",
+    "actual": "user",
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc hash stored",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc login",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "minishop-mvc session rotated",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop other order403",
+    "expected": 403,
+    "actual": 403,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop updated price",
+    "expected": 400000,
+    "actual": 400000,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop delete product",
+    "expected": 303,
+    "actual": 303,
+    "result": "PASS"
+  },
+  {
+    "test": "MiniShop deleted DB row",
+    "expected": 0,
+    "actual": 0,
+    "result": "PASS"
+  }
+]

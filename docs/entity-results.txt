@@ -1,0 +1,24 @@
+PASS: seatsLeft subtracts registered
+PASS: upcoming and not full
+PASS: setPrice rejects invalid value
+PASS: setCapacity rejects invalid value
+PASS: setTitle rejects invalid value
+PASS: setCategory rejects invalid value
+PASS: private property cannot be assigned externally
+PASS: standard price
+PASS: early 80 percent
+PASS: group 90 percent
+PASS: early unavailable at three days
+PASS: group unavailable below 20
+PASS: group boundary 20
+PASS: free only standard
+PASS: integer discount rounding
+PASS: fromInput accumulates seven errors
+PASS: valid fromInput
+PASS: invalid datetime rejected
+PASS: invalid datetime rejected
+PASS: invalid datetime rejected
+PASS: hydration accepts historical event
+PASS: Database singleton
+PASS: abstract bases
+23 entity checks passed.

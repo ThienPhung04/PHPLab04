@@ -9,3 +9,4 @@ __pycache__/
 .playwright-cli/
 tmp/
 submission/*.zip
+docs/source-text/

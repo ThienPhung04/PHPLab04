@@ -1,0 +1,102 @@
+[
+  {
+    "url": "http://127.0.0.1:8041/",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "url": "http://127.0.0.1:8041/events/1",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "url": "http://127.0.0.1:8041/config/config.php",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://127.0.0.1:8041/database/schema.sql",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://127.0.0.1:8041/app/core/Database.php",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://127.0.0.1:8042/",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "url": "http://127.0.0.1:8042/products/1",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "url": "http://127.0.0.1:8042/config/config.php",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://127.0.0.1:8042/database/schema.sql",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://127.0.0.1:8042/app/core/Database.php",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://localhost/PHPLab04/clubhub/",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "url": "http://localhost/PHPLab04/clubhub/events/1",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "url": "http://localhost/PHPLab04/clubhub/config/config.php",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://localhost/PHPLab04/clubhub/database/schema.sql",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://localhost/PHPLab04/clubhub/app/core/Database.php",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://localhost/PHPLab04/minishop-mvc/",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "url": "http://localhost/PHPLab04/minishop-mvc/products/1",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "url": "http://localhost/PHPLab04/minishop-mvc/config/config.php",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://localhost/PHPLab04/minishop-mvc/database/schema.sql",
+    "status": 404,
+    "result": "PASS"
+  },
+  {
+    "url": "http://localhost/PHPLab04/minishop-mvc/app/core/Database.php",
+    "status": 404,
+    "result": "PASS"
+  }
+]

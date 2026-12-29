@@ -1,7 +1,6 @@
-# ClubHub — Source khung (Starter) cho PHPLab04 – Requirement
+# ClubHub — Bản hoàn thành PHPLab04 Requirement
 
-Bản khung này **đã chạy được** (danh sách, chi tiết, đăng nhập, admin tạo sự kiện), nhưng còn các chỗ
-đánh dấu `TODO-xx` để bạn tự hoàn thành. Danh sách việc cần làm: xem **TODO.md**.
+Đã hoàn thành toàn bộ nhóm TODO của starter. Xem hướng dẫn chạy bản bàn giao trong **../README.md**, kết quả và đối chiếu code tại **../docs/IMPLEMENTATION.md**. Các nội dung cài đặt bên dưới được giữ để tham khảo từ starter gốc.
 
 Yêu cầu PHP ≥ 8.1 và MySQL/MariaDB (XAMPP 8.1+).
 
