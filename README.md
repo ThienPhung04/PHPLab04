@@ -1,64 +1,82 @@
-# PHP Lab 04 - MiniShop MVC và ClubHub
+# PHP Lab 04 - MiniShop MVC & ClubHub
 
-PHP thuần 8.2+, MySQL/MariaDB, không framework/ORM/Composer. Hai bài nằm trong hai folder độc lập:
+Bài Lab 04 sử dụng PHP thuần (8.2+) và MySQL/MariaDB, không dùng framework, ORM hay Composer. Project gồm 2 ứng dụng tách biệt trong hai thư mục:
 
-- `minishop-mvc`: chạy lại Instruction, OOP/MVC, Router, giỏ hàng, thanh toán qua interface và giao dịch đặt hàng.
-- `clubhub`: hoàn thành bài Requirement từ starter của thầy, quản lý sự kiện CLB và đăng ký ba loại vé qua interface TicketPricing.
+- `minishop-mvc`: Thực hành lại phần Instruction về OOP/MVC, Router, giỏ hàng, thanh toán qua interface và transaction đặt hàng.
+- `clubhub`: Hoàn thiện bài Requirement từ starter của giảng viên — hệ thống quản lý sự kiện CLB và đăng ký 3 loại vé thông qua interface `TicketPricing`.
 
-## Chạy nhanh bằng XAMPP
+---
 
-1. Giải nén folder `PHPLab04` vào `C:\xampp\htdocs\PHPLab04`.
-2. Bật Apache và MySQL từ XAMPP Control Panel.
-3. Chạy `setup.cmd` để tạo hai DB riêng: phplab04_minishop và phplab04_clubhub.
-4. Mở http://localhost/PHPLab04/ để chọn ứng dụng.
+## 1. Hướng dẫn chạy
 
-Nếu MySQL có mật khẩu/cổng khác, copy `config/config.example.php` thành `config/config.php` trong từng ứng dụng và sửa thông tin trước khi chạy setup. Công cụ không ghi đè config đã có, không nhập lại schema khi DB đã có bảng và không thay đổi mật khẩu tài khoản hiện hữu.
+### Cách 1: Chạy bằng XAMPP
+1. Copy thư mục `PHPLab04` vào `C:\xampp\htdocs\PHPLab04`.
+2. Mở XAMPP Control Panel, bật **Apache** và **MySQL**.
+3. Chạy file `setup.cmd` để tự động tạo 2 database: `phplab04_minishop` và `phplab04_clubhub`.
+4. Truy cập `http://localhost/PHPLab04/` để chọn ứng dụng muốn xem.
 
-XAMPP cần mod_rewrite và AllowOverride All cho htdocs để .htaccess hoạt động. Hai tầng .htaccess chuyển URL vào public/ và chặn app/config/database. Không bật truy cập trực tiếp config bằng cách xóa .htaccess khi gặp lỗi URL. Có thể cấu hình VirtualHost DocumentRoot trỏ thẳng public/.
+> **Lưu ý:**
+> - Nếu MySQL có mật khẩu hoặc dùng cổng khác mặc định, copy `config/config.example.php` thành `config/config.php` trong từng ứng dụng rồi sửa thông tin kết nối trước khi chạy `setup.cmd`. Script setup sẽ không ghi đè `config.php` đã có và không import lại schema nếu DB đã có bảng.
+> - Apache cần bật `mod_rewrite` và `AllowOverride All` cho `htdocs` để `.htaccess` hoạt động (chuyển request vào `public/` và chặn truy cập trực tiếp `app/`, `config/`, `database/`). Không xóa `.htaccess` nếu gặp lỗi URL.
 
-## Chạy bằng PHP built-in server
+### Cách 2: Chạy bằng PHP built-in server (khuyên dùng nếu XAMPP chạy PHP < 8.2)
+1. Vẫn bật **MySQL** trong XAMPP.
+2. Chạy `setup.cmd` (hoặc `php tools/setup.php`) để tạo DB.
+3. Chạy `run-clubhub.cmd` hoặc `run-minishop.cmd` (nếu PHP 8.2+ cài ở thư mục khác, set biến môi trường `LAB_PHP` trỏ tới `php.exe`), hoặc mở 2 terminal chạy trực tiếp:
+   ```bat
+   php -S localhost:8041 -t clubhub/public
+   php -S localhost:8042 -t minishop-mvc/public
+   ```
+4. Truy cập:
+   - **ClubHub:** `http://localhost:8041/`
+   - **MiniShop:** `http://localhost:8042/`
 
-Vẫn cần bật MySQL. Sau setup, chạy `run-clubhub.cmd` hoặc `run-minishop.cmd`. Nếu PHP không nằm trong C:\xampp, đặt biến LAB_PHP trỏ đến php.exe của máy, hoặc dùng lệnh:
+*(Chỉ dùng thư mục `public/` làm document root, không chạy `-t .` ở gốc ứng dụng.)*
 
-```bat
-php tools/setup.php
-php -S localhost:8041 -t clubhub/public
-```
+---
 
-ClubHub: http://localhost:8041/ . Với MiniShop, chạy terminal khác: `php -S localhost:8042 -t minishop-mvc/public`, mở http://localhost:8042/ . Chỉ public/ được dùng làm document root. Không mở file PHP bằng nhấp đúp và không dùng `-t .` ở gốc ứng dụng.
-
-## Tài khoản thử
+## 2. Tài khoản dùng thử
 
 | Ứng dụng | Username | Mật khẩu | Quyền |
 |---|---|---|---|
-| Cả hai | admin | Admin@123 | admin |
-| Cả hai | student | Student@123 | user |
-| ClubHub | binh | Student@123 | user thứ hai |
+| Cả hai | `admin` | `Admin@123` | `admin` |
+| Cả hai | `student` | `Student@123` | `user` |
+| ClubHub | `binh` | `Student@123` | `user` |
 
-ClubHub seed có 7 sự kiện đủ 4 loại, một đã qua, các sự kiện miễn phí và workshop sức chứa 2 đã đầy. Ngày mẫu tính theo NOW() khi khởi tạo; để lâu sự kiện sẽ diễn ra tự nhiên, không tự đổi ngày khi refresh. Không import schema lại để reset dữ liệu đang dùng.
+Dữ liệu seed của ClubHub gồm 7 sự kiện (đủ 4 loại, có 1 sự kiện đã qua, sự kiện miễn phí và workshop sức chứa 2 đã đầy). Thời gian mẫu tính theo `NOW()` lúc khởi tạo.
 
-## Chức năng ClubHub
+---
 
-- Trang chủ lấy 3 sự kiện sắp diễn ra gần nhất; danh sách tìm tên/nơi, lọc loại/thời gian, 3 cách sắp xếp, 6 sự kiện/trang.
-- Admin CRUD, ảnh thật JPG/PNG/WEBP tối đa 2 MB, lỗi dưới từng trường và giữ dữ liệu; không sửa sự kiện đã diễn ra, không giảm sức chứa dưới số đăng ký, không xóa sự kiện có người đăng ký.
-- Vé thường bằng giá gốc; vé sớm giảm 20% khi còn ít nhất 7 ngày và có phí; vé nhóm giảm 10% khi có phí và sức chứa từ 20. Vé miễn phí chỉ có loại thường.
-- Đăng ký/hủy, chống trùng, kiểm tra quyền sở hữu; transaction + FOR UPDATE chống vượt sức chứa. Giá price_paid lưu tại thời điểm đăng ký.
-- Admin xem người tham gia và tổng doanh thu. PDO prepare, password hash, session ID mới sau login, POST/CSRF, escape HTML, HTTP 403/404/405/422 và redirect 303.
+## 3. Các chức năng đã hoàn thành (ClubHub)
 
-## Kiểm tra và tài liệu
+- **Trang chủ & Danh sách:** Trang chủ hiển thị 3 sự kiện sắp diễn ra gần nhất; trang danh sách hỗ trợ tìm theo tên/địa điểm, lọc theo loại/thời gian, 3 kiểu sắp xếp và phân trang (6 sự kiện/trang).
+- **Quản lý sự kiện (Admin CRUD):** Upload ảnh thật (JPG/PNG/WEBP, tối đa 2 MB), hiển thị lỗi dưới từng trường và giữ lại dữ liệu đã nhập. Chặn sửa sự kiện đã diễn ra, không cho giảm sức chứa dưới số người đã đăng ký, không cho xóa sự kiện đã có người đăng ký.
+- **Tính giá vé (`TicketPricing`):**
+  - Vé thường: giữ nguyên giá gốc (sự kiện miễn phí chỉ có loại này).
+  - Vé sớm: giảm 20% nếu sự kiện có phí và còn ít nhất 7 ngày.
+  - Vé nhóm: giảm 10% nếu sự kiện có phí và sức chứa từ 20 trở lên.
+- **Đăng ký & Hủy vé:** Kiểm tra đăng ký trùng, kiểm tra quyền sở hữu khi hủy; dùng transaction kết hợp `FOR UPDATE` để chống vượt sức chứa khi nhiều người đặt cùng lúc. Lưu `price_paid` tại thời điểm đăng ký.
+- **Thống kê & Bảo mật:** Admin xem danh sách người tham gia và tổng doanh thu. Sử dụng PDO prepared statements, `password_hash`, `session_regenerate_id` sau khi đăng nhập, kiểm tra CSRF cho POST, escape HTML đầu ra, trả về đúng mã HTTP (403/404/405/422) và redirect 303.
 
+---
+
+## 4. Kiểm tra (Testing) & Tài liệu
+
+Chạy các script kiểm tra tự động:
 ```bat
 C:\xampp\php\php.exe tests\entity_check.php
 python tests\http_checks.py
 python tests\deployment_check.py
 ```
+- `http_checks.py` kiểm tra qua Apache tại `http://localhost/PHPLab04/`.
+- `deployment_check.py` cần bật thêm 2 PHP server ở cổng `8041` và `8042`.
+- Có thể đổi đường dẫn PHP / base URL qua biến môi trường `LAB_PHP` và `LAB_BASE`.
 
-HTTP checks dùng Apache tại http://localhost/PHPLab04/; deployment_check cần thêm hai PHP server ở 8041/8042. Kiểm tra tạo user/event riêng có prefix qa ngẫu nhiên và dọn riêng các bản ghi đó. Thử tranh chấp chỗ cuối dùng hai tiến trình PHP kết nối DB độc lập. Thông số PHP/base URL có thể đổi qua LAB_PHP/LAB_BASE; script dọn ảnh và screenshot cần sửa đường dẫn XAMPP/workspace nếu cài nơi khác.
+**Tài liệu & Nộp bài:**
+- `docs/REPORT.md`: Báo cáo chi tiết (thiết kế, code chính, test matrix T01–T16, 10 tình huống, 15 câu lý thuyết và C1–C6).
+- `docs/IMPLEMENTATION.md`: Ghi chú phần mở rộng từ starter.
+- `docs/evidence/`: Ảnh chụp minh chứng kết quả chạy.
+- `submission/`: File PDF báo cáo và file ZIP source code (không kèm `.git`). Có thể xuất lại PDF bằng lệnh `python tools/build_report.py`.
+- `config/config.php` đã được đưa vào `.gitignore`, chỉ theo dõi `config.example.php`.
 
-`docs/REPORT.md` là báo cáo chỉnh sửa được, `docs/evidence/` là ảnh chụp thật. `submission/` có PDF và ZIP source. Báo cáo gồm thiết kế, các đoạn code chính, ma trận T01-T16, 10 tình huống, 15 câu lý thuyết và C1-C6. Tạo lại PDF bằng `python tools/build_report.py` với reportlab, Pillow và font Arial/Consolas Windows.
-
-## Git và nộp bài
-
-Folder làm việc có repository Git local; ZIP không chứa .git. `config/config.php` bị ignore, chỉ config.example.php được theo dõi. Chưa thêm remote/push. Điền MSSV, họ tên, lớp và link GitHub trong báo cáo, chụp repository/commit history sau khi push và xuất lại PDF.
-
-Nguồn tham khảo: hai DOCX và MiniShop MVC/ClubHub Starter do giảng viên cung cấp. Ảnh sample do giảng viên cung cấp; font Manrope có giấy phép trong assets/fonts/LICENSE.txt. Phần mở rộng trên starter và các điều chỉnh được ghi trong docs/IMPLEMENTATION.md. Không chỉnh sửa các folder Lab 1-3.
+*Nguồn tham khảo: Tài liệu hướng dẫn và bộ starter MiniShop MVC / ClubHub do giảng viên cung cấp; font Manrope có license trong `assets/fonts/LICENSE.txt`.*
